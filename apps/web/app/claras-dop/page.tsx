@@ -11,10 +11,10 @@ const CHURCH_MAP = 'https://maps.app.goo.gl/PgVfV6zjWJWPpJb7A';
 const FIKA_MAP = 'https://www.google.com/maps/search/?api=1&query=Villagatan+17%2C+Stockholm';
 const GOOGLE_CAL =
   'https://calendar.google.com/calendar/render?action=TEMPLATE' +
-  '&text=' + encodeURIComponent('Claras dop') +
-  '&dates=20270123T123000Z/20270123T150000Z' +
-  '&location=' + encodeURIComponent('Gustav Adolfskyrkan, Stockholm') +
-  '&details=' + encodeURIComponent('Dop kl 13:30. Efter dopet fika på Villagatan 17.\nhttps://www.steelbay.io/claras-dop');
+  '&text=' + encodeURIComponent('Dop för Clara!') +
+  '&dates=20270123T123000Z/20270123T160000Z' +
+  '&location=' + encodeURIComponent('Gustav Adolfskyrkan') +
+  '&details=' + encodeURIComponent('Dop kl 13:30. Efter dopet fika på Villagatan 17.\nKarta: ' + CHURCH_MAP + '\nhttps://www.steelbay.io/claras-dop');
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.steelbay.io'),
@@ -37,8 +37,6 @@ export default function ClarasDop() {
       <Decorations />
 
       <div className="dop-wrap">
-        <p className="dop-kicker">Du är bjuden!</p>
-
         <div className="dop-photo">
           <div className="dop-photo-frame">
             <Image
@@ -58,6 +56,7 @@ export default function ClarasDop() {
         </div>
 
         <h1 className="dop-title">
+          <Cloud className="dop-title-cloud" />
           Välkommen till dop för <span className="dop-name">Clara!</span>
         </h1>
 
@@ -186,12 +185,20 @@ function CupIcon() {
   );
 }
 
+/** viewBox leaves room above y=0: the middle puff rises to about y=-9. */
+function Cloud({ className }: { className: string }) {
+  return (
+    <svg className={className} viewBox="0 -12 124 64" aria-hidden>
+      <path d="M30 50a20 20 0 0 1 4-39.6A26 26 0 0 1 84 14a18 18 0 0 1 6 36z" fill="#fff" />
+    </svg>
+  );
+}
+
 /** Floating stars, dots and clouds behind everything. Purely decorative. */
 function Decorations() {
   return (
     <div className="dop-deco" aria-hidden>
-      <svg className="deco deco-cloud-1" viewBox="0 0 120 60"><path d="M30 50a20 20 0 0 1 4-39.6A26 26 0 0 1 84 14a18 18 0 0 1 6 36z" fill="#fff" /></svg>
-      <svg className="deco deco-cloud-2" viewBox="0 0 120 60"><path d="M30 50a20 20 0 0 1 4-39.6A26 26 0 0 1 84 14a18 18 0 0 1 6 36z" fill="#fff" /></svg>
+      <Cloud className="deco deco-cloud-1" />
       <svg className="deco deco-star-1" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.2l7.1-.6z" fill="#ffd166" /></svg>
       <svg className="deco deco-star-2" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.2l7.1-.6z" fill="#9fd3ff" /></svg>
       <svg className="deco deco-star-3" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.2l7.1-.6z" fill="#ffb3c6" /></svg>
@@ -236,19 +243,9 @@ const CSS = `
   z-index: 1;
   max-width: 460px;
   margin: 0 auto;
-  padding: 28px 20px 48px;
-  padding-top: max(28px, env(safe-area-inset-top));
+  padding: 48px 20px 48px;
+  padding-top: max(48px, env(safe-area-inset-top));
   padding-bottom: max(48px, env(safe-area-inset-bottom));
-}
-.dop-kicker {
-  font-family: var(--font-dop-display), sans-serif;
-  font-weight: 600;
-  text-align: center;
-  font-size: 15px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--lilac);
-  margin: 0 0 18px;
 }
 
 /* Photo: a white polaroid-ish frame, tilted, with stickers stuck on */
@@ -303,6 +300,7 @@ const CSS = `
 }
 
 .dop-title {
+  position: relative;
   font-family: var(--font-dop-display), sans-serif;
   font-weight: 600;
   font-size: clamp(30px, 9vw, 42px);
@@ -310,6 +308,15 @@ const CSS = `
   text-align: center;
   margin: 30px 0 26px;
   text-wrap: balance;
+}
+.dop-title-cloud {
+  position: absolute;
+  z-index: -1;
+  width: 74px;
+  right: -12px;
+  bottom: -8px;
+  opacity: .9;
+  animation: dop-drift 11s ease-in-out 1s infinite reverse;
 }
 .dop-name {
   display: inline-block;
@@ -545,8 +552,7 @@ const CSS = `
 /* Background decorations */
 .dop-deco { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 .deco { position: absolute; }
-.deco-cloud-1 { width: 110px; top: 70px; left: -30px; opacity: .9; animation: dop-drift 9s ease-in-out infinite; }
-.deco-cloud-2 { width: 90px; top: 520px; right: -26px; opacity: .9; animation: dop-drift 11s ease-in-out 1s infinite reverse; }
+.deco-cloud-1 { width: 84px; top: 6px; left: 6px; opacity: .9; animation: dop-drift 9s ease-in-out infinite; }
 .deco-star-1 { width: 26px; top: 22px; right: 16%; animation: dop-twinkle 2.8s ease-in-out infinite; }
 .deco-star-2 { width: 20px; top: 470px; left: 7%; animation: dop-twinkle 3.2s ease-in-out .8s infinite; }
 .deco-star-3 { width: 22px; top: 900px; right: 8%; animation: dop-twinkle 3s ease-in-out .3s infinite; }
