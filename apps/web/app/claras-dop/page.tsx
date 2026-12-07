@@ -9,6 +9,12 @@ const body = Nunito({ subsets: ['latin'], weight: ['400', '600', '700', '800'], 
 
 const CHURCH_MAP = 'https://maps.app.goo.gl/PgVfV6zjWJWPpJb7A';
 const FIKA_MAP = 'https://www.google.com/maps/search/?api=1&query=Villagatan+17%2C+Stockholm';
+const GOOGLE_CAL =
+  'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+  '&text=' + encodeURIComponent('Claras dop') +
+  '&dates=20270123T123000Z/20270123T150000Z' +
+  '&location=' + encodeURIComponent('Gustav Adolfskyrkan, Stockholm') +
+  '&details=' + encodeURIComponent('Dop kl 13:30. Efter dopet fika på Villagatan 17.\nhttps://www.steelbay.io/claras-dop');
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.steelbay.io'),
@@ -95,6 +101,20 @@ export default function ClarasDop() {
         <section className="dop-osa" aria-labelledby="osa-title">
           <h2 id="osa-title" className="dop-osa-title">OSA</h2>
           <OsaForm />
+        </section>
+
+        <section className="dop-cal" aria-labelledby="cal-title">
+          <h2 id="cal-title" className="dop-cal-title">
+            <CalendarIcon /> Lägg till i kalendern
+          </h2>
+          <div className="dop-cal-buttons">
+            <a className="dop-cal-btn" href="/claras-dop/kalender.ics">
+              iPhone
+            </a>
+            <a className="dop-cal-btn" href={GOOGLE_CAL} target="_blank" rel="noopener noreferrer">
+              Google
+            </a>
+          </div>
         </section>
 
         <p className="dop-footer">
@@ -456,6 +476,44 @@ const CSS = `
   padding: 8px;
 }
 
+.dop-cal {
+  margin-top: 22px;
+  padding: 20px;
+  background: var(--blue);
+  border-radius: 28px;
+  transform: rotate(.8deg);
+  text-align: center;
+}
+.dop-cal-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-family: var(--font-dop-display), sans-serif;
+  font-weight: 600;
+  font-size: 21px;
+}
+.dop-cal-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.dop-cal-btn {
+  display: grid;
+  place-items: center;
+  min-height: 50px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-dop-display), sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  text-decoration: none;
+  box-shadow: 0 4px 0 rgba(59,47,74,.12);
+  -webkit-tap-highlight-color: transparent;
+}
+.dop-cal-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(59,47,74,.12); }
 .dop-footer {
   text-align: center;
   text-wrap: balance;
