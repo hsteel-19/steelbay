@@ -122,6 +122,19 @@ Mixes Henrik records when he DJs, as Hempi. Public, no gate.
 - Adding a mix: `cd apps/web && ./scripts/add-mix.sh <slug> <master.wav> <cover.png>`,
   then paste the printed row into `lib/mixes.ts`.
 
+## Claras dop (/claras-dop)
+
+Invitation to Clara's baptism (Sat 23 Jan 2027, Gustav Adolfskyrkan). Public but
+`noindex`, mobile first, its own playful styling scoped to `.dop` (not the Swiss
+site design). Photo in `public/claras-dop/`.
+
+- **OSA replies live in the same Supabase project as Vibe Check**, in table
+  `dop_osa` (`003_dop_osa.sql`). One free-text `names` field per reply, written
+  only by `/api/claras-dop/osa` with the service key. RLS on, no policies.
+- There is no admin view. When Henrik asks how the OSA looks, query
+  `dop_osa` with the service key from `apps/web/.env.local` and summarise.
+- The browser remembers a sent reply in `localStorage` (`claras-dop-osa`).
+
 ## Automation schedule
 
 - **Weekdays 22:00 CET** — `sync-fireflies.ts`, plus a 7-day catch-up every run
