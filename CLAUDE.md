@@ -135,6 +135,20 @@ site design). Photo in `public/claras-dop/`.
   `dop_osa` with the service key from `apps/web/.env.local` and summarise.
 - The browser remembers a sent reply in `localStorage` (`claras-dop-osa`).
 
+## Wrapped (/wrapped)
+
+New Year's Eve 2026 party game: 11 songs, 12 guests, guess whose top 1 each song
+is. Public but `noindex`, mobile first, styling scoped to `.wr`.
+
+- **The facit is the env var `WRAPPED_ANSWERS`, never code**, because the repo is
+  public. The API only returns it to a player who has submitted.
+- Songs and the name buttons are in `lib/wrapped.ts`. All 12 names must be placed,
+  once each and max two per song, checked again on the server.
+- Finished players live in `wrapped_players` (`004_wrapped.sql`). Scores are counted
+  on read, so correcting the facit corrects everyone.
+- `npm run dev` keeps players in memory. `WRAPPED_STORE=supabase` uses the real table.
+- Progress is in `localStorage` (`wrapped-2026`), so a reload does not lose guesses.
+
 ## Automation schedule
 
 - **Weekdays 22:00 CET** — `sync-fireflies.ts`, plus a 7-day catch-up every run
@@ -148,6 +162,7 @@ site design). Photo in `public/claras-dop/`.
 ```
 ANTHROPIC_API_KEY      SUPABASE_URL           SUPABASE_SERVICE_KEY
 FIREFLIES_API_KEY      VIBE_CHECK_CODE        VIBE_CHECK_SECRET
+WRAPPED_ANSWERS
 ```
 
 `NEXT_PUBLIC_SUPABASE_*` still exist in Vercel but are **unused** — all reads are
